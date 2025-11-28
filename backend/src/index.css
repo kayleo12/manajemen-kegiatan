@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+/* ========== RESET DASAR ========== */
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+/* ========== TEMA DASAR ========== */
+:root {
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Mode gelap (opsional, aktif otomatis bila OS gelap) */
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+  }
+}
+
+/* ========== ELEMEN UMUM ========== */
+
+/* Hilangkan dekorasi default link tapi biarkan warna dikontrol Tailwind */
+a {
+  text-decoration: none;
+}
+
+/* Biarkan tombol mengikuti gaya Tailwind sepenuhnya */
+button {
+  font-family: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  outline: none;
+}
+
+/* Fokus terlihat tapi tidak ganggu */
+button:focus {
+  outline: 2px solid #3b82f6; /* biru Tailwind (focus ring) */
+  outline-offset: 2px;
+}
+
+/* Input, textarea, dan select tetap mudah dibaca */
+
+input,
+textarea,
+select {
+  font-family: inherit;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  padding: 0.5rem 0.75rem;
+  /* hapus color: inherit dan background-color: transparent */
+}
+
+/* Placeholder lebih lembut */
+::placeholder {
+  color: transparent;
+  opacity: 1;
+}
+
+/* Hilangkan highlight kuning di iOS */
+input:focus,
+textarea:focus,
+select:focus {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Responsif dasar */
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}

@@ -1,0 +1,118 @@
+@import "tailwindcss";
+
+/* ========== RESET DASAR ========== */
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+/* ========== TEMA DASAR ========== */
+:root {
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Mode gelap (opsional, aktif otomatis bila OS gelap) */
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+  }
+}
+
+/* ========== ELEMEN UMUM ========== */
+
+/* Hilangkan dekorasi default link tapi biarkan warna dikontrol Tailwind */
+a {
+  text-decoration: none;
+}
+
+/* Biarkan tombol mengikuti gaya Tailwind sepenuhnya */
+button {
+  font-family: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  outline: none;
+}
+
+/* Fokus terlihat tapi tidak ganggu */
+button:focus {
+  outline: 2px solid #3b82f6; /* biru Tailwind (focus ring) */
+  outline-offset: 2px;
+}
+
+/* Input, textarea, dan select tetap mudah dibaca */
+
+input,
+textarea,
+select {
+  font-family: inherit;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  padding: 0.5rem 0.75rem;
+  /* hapus color: inherit dan background-color: transparent */
+}
+
+/* Placeholder lebih lembut */
+::placeholder {
+  color: #9ca3af;
+  opacity: 1;
+}
+
+/* Hilangkan highlight kuning di iOS */
+input:focus,
+textarea:focus,
+select:focus {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Responsif dasar */
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* ==== Scrollbar Elegan (Universal) ==== */
+.custom-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #cfd8dc transparent;
+  scroll-behavior: smooth;
+}
+
+/* Untuk Chrome, Edge, dan Safari */
+.custom-scroll::-webkit-scrollbar {
+  width: 10px;
+}
+
+.custom-scroll::-webkit-scrollbar-track {
+  background: transparent;
+  border-radius: 12px;
+}
+
+.custom-scroll::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #d0d7dd 0%, #b0bec5 100%);
+  border-radius: 12px;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.custom-scroll::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #90a4ae 0%, #78909c 100%);
+  transform: scaleX(1.1);
+}
+
+/* ==== Sentuhan tambahan agar terasa premium ==== */
+.elegant-scroll {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  scroll-padding: 1rem;
+  scroll-snap-type: y proximity;
+}
